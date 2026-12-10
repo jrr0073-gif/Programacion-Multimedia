@@ -15,9 +15,9 @@ import java.util.List;
 
 public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojuego.ViewHolder> {
 
-    private final List<com.example.listavideojuegos.Videojuego> lista;
+    private final List<Videojuego> lista;
 
-    public AdaptadorVideojuego(List<com.example.listavideojuegos.Videojuego> lista) {
+    public AdaptadorVideojuego(List<Videojuego> lista) {
         this.lista = lista;
     }
 
@@ -44,7 +44,7 @@ public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojueg
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        com.example.listavideojuegos.Videojuego videojuego = lista.get(position);
+        Videojuego videojuego = lista.get(position);
         holder.tvTitulo.setText(videojuego.getTitulo());
         holder.tvSubtitulo.setText(videojuego.getAnio());
 

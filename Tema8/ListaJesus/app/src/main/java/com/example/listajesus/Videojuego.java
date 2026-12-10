@@ -1,10 +1,10 @@
-package com.example.listavideojuegos;
+package com.example.listajesus;
 
 public class Videojuego {
     private int id;
     private String titulo;
     private String anio;
-    private String imagen; // ahora guarda la URL de la imagen
+    private String imagen; // URL de la imagen
 
     public Videojuego(int id, String titulo, String anio, String imagen) {
         this.id = id;
