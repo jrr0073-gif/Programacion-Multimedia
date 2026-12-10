@@ -1,0 +1,60 @@
+package com.example.listajesus;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+
+import java.util.List;
+
+public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojuego.ViewHolder> {
+
+    private final List<Videojuego> lista;
+
+    public AdaptadorVideojuego(List<Videojuego> lista) {
+        this.lista = lista;
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        ImageView ivImagen;
+        TextView tvTitulo;
+        TextView tvSubtitulo;
+
+        public ViewHolder(@NonNull View itemView) {
+            super(itemView);
+            ivImagen = itemView.findViewById(R.id.ivImagen);
+            tvTitulo = itemView.findViewById(R.id.tvTitulo);
+            tvSubtitulo = itemView.findViewById(R.id.tvSubtitulo);
+        }
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View vista = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.fila_videojuego, parent, false);
+        return new ViewHolder(vista);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        Videojuego videojuego = lista.get(position);
+        holder.tvTitulo.setText(videojuego.getTitulo());
+        holder.tvSubtitulo.setText(videojuego.getAnio());
+
+        Glide.with(holder.itemView)
+                .load(videojuego.getImagen())
+                .into(holder.ivImagen);
+    }
+
+    @Override
+    public int getItemCount() {
+        return lista.size();
+    }
+}
