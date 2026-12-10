@@ -5,24 +5,22 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
+import com.bumptech.glide.Glide;
 
-public class AdaptadorVideojuegos
-        extends RecyclerView.Adapter<AdaptadorVideojuegos.ViewHolder> {
+import java.util.List;
 
-    // La lista de datos que va a poner
-    private final ArrayList<Videojuego> videojuegos;
+public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojuego.ViewHolder> {
 
-    public AdaptadorVideojuegos(ArrayList<Videojuego> videojuegos) {
-        this.videojuegos = videojuegos;
+    private final List<com.example.listavideojuegos.Videojuego> lista;
+
+    public AdaptadorVideojuego(List<com.example.listavideojuegos.Videojuego> lista) {
+        this.lista = lista;
     }
 
-    //guarda las vistas de una fila
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivImagen;
         TextView tvTitulo;
@@ -39,27 +37,24 @@ public class AdaptadorVideojuegos
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View fila = LayoutInflater.from(parent.getContext())
+        View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.fila_videojuego, parent, false);
-        return new ViewHolder(fila);
+        return new ViewHolder(vista);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        Videojuego videojuego = videojuegos.get(position);
+        com.example.listavideojuegos.Videojuego videojuego = lista.get(position);
         holder.tvTitulo.setText(videojuego.getTitulo());
-        holder.tvSubtitulo.setText(videojuego.getPlataforma());
-        holder.ivImagen.setImageResource(videojuego.getImagen());
+        holder.tvSubtitulo.setText(videojuego.getAnio());
 
-        // al colocar la fila se hace un toast
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(),
-                        videojuego.getTitulo(),
-                        Toast.LENGTH_SHORT).show());
+        Glide.with(holder.itemView)
+                .load(videojuego.getImagen())
+                .into(holder.ivImagen);
     }
 
     @Override
     public int getItemCount() {
-        return videojuegos.size();
+        return lista.size();
     }
 }

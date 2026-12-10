@@ -1,26 +1,31 @@
-package com.example.listajesus;
+package com.example.listavideojuegos;
 
 public class Videojuego {
-
+    private int id;
     private String titulo;
-    private String plataforma;
-    private int imagen;
+    private String anio;
+    private String imagen; // ahora guarda la URL de la imagen
 
-    public Videojuego(String titulo, String plataforma, int imagen) {
+    public Videojuego(int id, String titulo, String anio, String imagen) {
+        this.id = id;
         this.titulo = titulo;
-        this.plataforma = plataforma;
+        this.anio = anio;
         this.imagen = imagen;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public String getPlataforma() {
-        return plataforma;
+    public String getAnio() {
+        return anio;
     }
 
-    public int getImagen() {
+    public String getImagen() {
         return imagen;
     }
 }
