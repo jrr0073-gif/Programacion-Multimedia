@@ -1,0 +1,14 @@
+API de partida para la tarea 9
+==============================
+
+Úsala solo si no terminaste la API de la tarea 8. Es su solución, con las películas del ejemplo.
+
+1. Copia la carpeta api en C:\xampp\htdocs. Si ya tienes una carpeta api, cámbiale antes el nombre.
+2. En phpMyAdmin (Admin de MySQL), pestaña Importar: elige bd.sql y pulsa Continuar.
+   Crea la base de datos pmdm con la tabla peliculas.
+3. Comprueba en el navegador:
+   http://localhost/api/listar.php      → las 8 películas
+   http://localhost/api/ver.php?id=1    → solo Titanic
+
+El JSON tiene las claves id, titulo, anio e imagen. Si tu lista es de otro tema, puedes
+cambiar la tabla y las consultas por las tuyas, o usar las películas también en la app.
