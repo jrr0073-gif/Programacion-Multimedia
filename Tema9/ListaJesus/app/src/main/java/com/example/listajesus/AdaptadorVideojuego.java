@@ -1,5 +1,6 @@
 package com.example.listajesus;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -61,6 +62,13 @@ public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojueg
                 .placeholder(R.mipmap.ic_launcher)
                 .error(R.mipmap.ic_launcher)
                 .into(holder.ivImagen);
+
+        // Al tocar la fila se abre el detalle y se le pasa el id
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, videojuego.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
