@@ -22,12 +22,14 @@ public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojueg
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
+
         ImageView ivImagen;
         TextView tvTitulo;
         TextView tvSubtitulo;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
+
             ivImagen = itemView.findViewById(R.id.ivImagen);
             tvTitulo = itemView.findViewById(R.id.tvTitulo);
             tvSubtitulo = itemView.findViewById(R.id.tvSubtitulo);
@@ -36,20 +38,28 @@ public class AdaptadorVideojuego extends RecyclerView.Adapter<AdaptadorVideojueg
 
     @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent, int viewType) {
+
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.fila_videojuego, parent, false);
+
         return new ViewHolder(vista);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+    public void onBindViewHolder(
+            @NonNull ViewHolder holder, int position) {
+
         Videojuego videojuego = lista.get(position);
+
         holder.tvTitulo.setText(videojuego.getTitulo());
         holder.tvSubtitulo.setText(videojuego.getAnio());
 
-        Glide.with(holder.itemView)
+        Glide.with(holder.itemView.getContext())
                 .load(videojuego.getImagen())
+                .placeholder(R.mipmap.ic_launcher)
+                .error(R.mipmap.ic_launcher)
                 .into(holder.ivImagen);
     }
 
