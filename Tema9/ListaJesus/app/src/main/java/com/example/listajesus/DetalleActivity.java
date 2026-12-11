@@ -3,6 +3,7 @@ package com.example.listajesus;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -84,9 +85,15 @@ public class DetalleActivity extends AppCompatActivity {
         }
     }
 
+    // 404: el videojuego ya no existe. Sin respuesta: no hay servidor.
     private void mostrarError(VolleyError error) {
         Log.e("DetalleActivity", "Error al pedir el detalle: " + error.toString());
-        Toast.makeText(this, "No se ha podido conectar con el servidor", Toast.LENGTH_LONG).show();
+        if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+            tvMensaje.setText("Este videojuego ya no está en el servidor");
+        } else {
+            tvMensaje.setText("No se ha podido conectar con el servidor");
+        }
+        tvMensaje.setVisibility(View.VISIBLE);
     }
 
     @Override
